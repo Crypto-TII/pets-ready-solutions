@@ -43,8 +43,17 @@ docs/
 
 ### Publishing
 
-Settings → Pages → Source: "Deploy from a branch", Branch: `main`, folder `/docs`.
-Generate poster QR codes only after the page URL is live.
+Two GitHub Actions workflows publish the site to the `gh-pages` branch:
+
+- `.github/workflows/pages.yml` publishes `docs/` from `main` on every push. This is the live site.
+- `.github/workflows/pr-preview.yml` publishes each pull request's `docs/` to `pr-preview/pr-<number>/` and comments the preview link on the PR, for example https://crypto-tii.github.io/pets-ready-solutions/pr-preview/pr-2/. The preview is removed when the PR is merged or closed.
+
+Repository settings this needs:
+
+- Settings → Pages → Source: "Deploy from a branch", Branch: `gh-pages`, folder `/ (root)`.
+- Settings → Actions → General → Workflow permissions: "Read and write permissions".
+
+Generate poster QR codes only from the live URL, never from a preview link.
 
 ## License
 © 2026 Technology Innovation Institute. Licensed under
